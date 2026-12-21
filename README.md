@@ -102,6 +102,7 @@ When Creating or Updating Gists, the new Gist data can come from one of three so
 
 > `gifc create -h`
 
+1. `gifc create -f "/home/me/Local_Filename.mkd"` uses `Local_Filename.mkd` as the gist filename.
 1. `gifc create -fn "Remote_Filename.mkd" -f "/home/me/Local_Filename.mkd"`
     * `-d "A comment"` is an optional flag you can place after Action.  Defaults to empty string.
 1. `gifc create -fn "Remote_Filename.mkd" -m "Short Gist"`

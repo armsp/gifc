@@ -8,6 +8,8 @@
 __license__ = "GPL"
 
 import argparse
+from os.path import basename
+
 import requests
 
 # Import gifc Modules
@@ -72,8 +74,8 @@ p2 = sp.add_parser(
     help="Create a new Gist on GitHub."
 )
 p2.add_argument(
-    '-fn', '--gh_file', required=True,
-    help='Remote filename of Gist.'
+    '-fn', '--gh_file',
+    help='Remote filename of Gist (defaults to the basename of --file).'
 )
 p2.add_argument(
     '-d', '--description', required=False,
@@ -176,6 +178,10 @@ def main():
 
     # Process Arguments
     args = parser.parse_args()
+    if args.action == 'create' and args.gh_file is None:
+        if not args.file:
+            p2.error('--gh_file is required when creating without --file')
+        args.gh_file = basename(args.file)
     argvars = vars(args)
 
     # TODO Better way?
